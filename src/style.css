@@ -1,0 +1,232 @@
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* ===== Navbar ===== */
+div[style*="padding: 10"] {
+  background: white !important;
+  padding: 1rem 2rem !important;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+div[style*="padding: 10"] a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-right: 1rem;
+}
+
+div[style*="padding: 10"] a:hover {
+  text-decoration: underline;
+}
+
+div[style*="float: right"] {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  float: none !important;
+}
+
+div[style*="float: right"] span {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ===== Main Content ===== */
+body > div,
+#root > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ===== Headings ===== */
+h2 {
+  color: #333;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 2rem 0 1.5rem 0;
+  text-align: center;
+}
+
+/* ===== Inputs ===== */
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  max-width: 400px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+  background: white;
+  display: block;
+  margin: 0 auto 1rem auto;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+  border-color: #007bff;
+}
+
+/* ===== Buttons ===== */
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  display: block;
+  margin: 1rem auto;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* View buttons in patient cards */
+div > div[key] button {
+  margin: 0;
+  display: inline-block;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem auto;
+  background: white;
+  border: 1px solid #ddd;
+}
+
+thead {
+  background: #f8f9fa;
+}
+
+thead tr th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #f8f9fa;
+}
+
+tbody tr td {
+  padding: 1rem;
+  color: #555;
+}
+
+/* ===== Patient List ===== */
+div > div[key] {
+  background: white;
+  padding: 1.25rem;
+  margin: 0.75rem auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-width: 800px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+div > div[key] p {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+div > div[key] button {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+/* ===== Patient Details ===== */
+p {
+  background: white;
+  padding: 0.75rem 1rem;
+  margin: 0.5rem auto;
+  max-width: 700px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  color: #333;
+}
+
+p:first-of-type {
+  margin-top: 1.5rem;
+}
+
+/* Loading */
+p:only-child {
+  text-align: center;
+  color: #666;
+  padding: 1.5rem;
+  max-width: 400px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  body > div,
+  #root > div {
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  div[style*="padding: 10"] {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem !important;
+  }
+
+  table {
+    font-size: 0.9rem;
+  }
+
+  thead tr th,
+  tbody tr td {
+    padding: 0.75rem;
+  }
+
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    max-width: 100%;
+  }
+
+  div > div[key] {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  div > div[key] button {
+    width: 100%;
+  }
+}

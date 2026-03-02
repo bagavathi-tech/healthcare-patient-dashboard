@@ -1,24 +1,25 @@
-import logo from './logo.svg';
-import './App.css';
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { PatientProvider } from "./Context/PatientContext";
+import Login from "./Pages/Login";
+import Dashboard from "./Pages/Dashboard";
+import Patients from "./Pages/Patients";
+import PatientDetails from "./Pages/PatientDetails";
+import PerformanceTest from "./Pages/PerformanceTest";
+import "./style.css";
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <PatientProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/patients" element={<Patients />} />
+          <Route path="/patient-details/:id" element={<PatientDetails />} />
+          <Route path="/performance-test" element={<PerformanceTest />} />
+        </Routes>
+      </BrowserRouter>
+    </PatientProvider>
   );
 }
 
